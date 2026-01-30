@@ -1,4 +1,6 @@
 package com.spring.fourrs.auth.dto;
 
-public class LoginRequest {
-}
+public record LoginRequest(
+        String email,
+        String password
+) {}

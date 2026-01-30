@@ -1,4 +1,7 @@
 package com.spring.fourrs.auth.dto;
 
-public class OtpVerifyRequest {
-}
+public record OtpVerifyRequest(
+        String email,
+        String otp
+) {}
+
