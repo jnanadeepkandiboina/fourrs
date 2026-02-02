@@ -6,7 +6,7 @@
   min-height: 100vh;
   background-color: #f0f2f5;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  width: 100%; /* Ensure full width */
+  width: 100%;
 }
 
 /* Welcome Page Styling */
@@ -136,4 +136,64 @@ button[type="submit"]:disabled {
   padding: 0.5rem;
   border-radius: 4px;
   border: 1px solid #f5c6cb;
+}
+
+/* Analytics Styling */
+.analytics-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.analytics-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.analytics-card h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #444;
+  font-size: 1.25rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.75rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 12px;
+  background-color: #f8f9fa;
+  color: #666;
+  font-weight: 600;
+  border-bottom: 2px solid #eee;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-top: 3rem;
 }
