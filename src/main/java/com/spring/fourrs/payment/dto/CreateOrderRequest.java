@@ -1,4 +1,9 @@
 package com.spring.fourrs.payment.dto;
 
-public class CreateOrderRequest {
-}
+import java.util.UUID;
+
+public record CreateOrderRequest(
+        UUID sessionId,
+        int amount   // amount in rupees (e.g. 4)
+) {}
+

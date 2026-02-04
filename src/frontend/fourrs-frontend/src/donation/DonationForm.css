@@ -1,89 +1,172 @@
+/* Page wrapper */
 .form-container {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 2rem;
+  padding: 3.5rem 1.5rem;
+  background:
+    radial-gradient(1200px 400px at 50% -10%, #eef2ff, transparent),
+    #f9fafb;
 }
 
+/* Card */
 .donation-form {
   width: 100%;
-  max-width: 500px;
-  background: #fff;
-  padding: 2.5rem;
-  border-radius: 1rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  border: 1px solid #dee2e6;
+  max-width: 640px;
+  background: #ffffff;
+  padding: 3rem 3rem 2.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid #e5e7eb;
+
+  box-shadow:
+    0 20px 40px rgba(15, 23, 42, 0.06),
+    0 8px 16px rgba(15, 23, 42, 0.04);
 }
 
+/* Title */
 .donation-form h2 {
   text-align: center;
-  margin-bottom: 0.5rem;
-  color: #212529;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: #0f172a;
+  letter-spacing: -0.02em;
 }
 
+/* Subtitle */
 .donation-form p {
   text-align: center;
-  color: #6c757d;
-  margin-bottom: 2rem;
+  font-size: 1rem;
+  color: #64748b;
+  margin-bottom: 2.5rem;
+  line-height: 1.65;
 }
 
+/* Groups */
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
 }
 
+/* Labels */
 .form-group label {
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
   font-weight: 600;
-  color: #495057;
+  font-size: 0.95rem;
+  color: #334155;
 }
 
+/* Inputs */
 .form-group input[type="text"],
 .form-group input[type="email"] {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ced4da;
-  border-radius: 0.5rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 1px solid #d1d5db;
   font-size: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #ffffff;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.1s ease;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #2e7d32;
-  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+  transform: translateY(-1px);
 }
 
-.causes-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
-
+/* Agreement boxes */
 .cause-label {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: #f8f9fa;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  border: 1px solid #e9ecef;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: #f8fafc;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #e5e7eb;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #334155;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease;
 }
 
 .cause-label:hover {
-  background-color: #e9ecef;
+  background-color: #f1f5f9;
+  border-color: #c7d2fe;
+  transform: translateY(-1px);
 }
 
 .cause-label input[type="checkbox"] {
-  width: 1.2em;
-  height: 1.2em;
-  accent-color: #2e7d32;
+  margin-top: 0.15rem;
+  width: 1.15em;
+  height: 1.15em;
+  accent-color: #4f46e5;
 }
 
+/* Errors */
 .error-message {
-  color: #dc3545;
+  color: #dc2626;
+  font-size: 0.9rem;
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Donate button */
+.donate-button {
+  width: 100%;
+  padding: 0.95rem;
+  border-radius: 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+
+  background:
+    linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 20px rgba(79, 70, 229, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+
+.donate-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 14px 30px rgba(79, 70, 229, 0.45);
+}
+
+.donate-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Footnote */
+.form-footnote {
+  margin-top: 1.3rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: center;
 }

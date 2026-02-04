@@ -30,7 +30,7 @@ public class AnalyticsService {
         
         // Aligning summary stats with chart ranges where possible
         // Today: Last 24 hours (matches "Last 24 Hours" label)
-        long today = analyticsRepository.countDonationsBetween(now.minusDays(1), now);
+        long today = analyticsRepository.countDonationsBetween(now.minusHours(24), now);
         
         // Week: Last 7 days (matches "This Week" chart which shows 7 bars)
         long week = analyticsRepository.countDonationsBetween(now.minusDays(6).toLocalDate().atStartOfDay(), now);
@@ -153,7 +153,7 @@ public class AnalyticsService {
 
         return switch (range) {
             case TODAY -> new LocalDateTime[]{
-                    now.toLocalDate().atStartOfDay(),
+                    now.minusHours(24),
                     now
             };
             case WEEK -> new LocalDateTime[]{

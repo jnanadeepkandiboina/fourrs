@@ -69,15 +69,67 @@ export default function TimelineChart({ data = [], range }) {
   /**
    * Tooltip date formatting
    */
-  function formatTooltipDate(date) {
-    return date.toLocaleString("en-US", {
+  function formatTooltipDate(start) {
+    let end;
+
+    if (range === "TODAY") {
+      // 2-hour buckets
+      end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+
+      return `${start.toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      })} – ${end.toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      })}`;
+    }
+
+    if (range === "WEEK") {
+      // 1-day buckets
+      end = new Date(start);
+      end.setDate(end.getDate() + 1);
+
+      return `${start.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric"
+      })} – ${end.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric"
+      })}`;
+    }
+
+    if (range === "MONTH") {
+      // 15 buckets ≈ 2 days each
+      end = new Date(start);
+      end.setDate(end.getDate() + 2);
+
+      return `${start.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric"
+      })} – ${end.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric"
+      })}`;
+    }
+
+    // YEAR → 12 monthly buckets
+    end = new Date(start);
+    end.setMonth(end.getMonth() + 1);
+
+    return `${start.toLocaleDateString("en-US", {
       month: "short",
-      day: "numeric",
-      year: range === "YEAR" ? "numeric" : undefined,
-      hour: range === "TODAY" ? "2-digit" : undefined,
-      minute: range === "TODAY" ? "2-digit" : undefined
-    });
+      year: "numeric"
+    })} – ${end.toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric"
+    })}`;
   }
+
 
   return (
     <div style={{ height: 300, marginBottom: 32 }}>

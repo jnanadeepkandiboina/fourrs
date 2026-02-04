@@ -9,12 +9,21 @@ import "../features/analytics/Analytics.css";
 
 const SessionExpiredView = () => {
   const navigate = useNavigate();
+  const handleStartNewDonation = () => {
+    navigate("/donate");
+  };
+
   return (
-    <div className="session-expired-container">
-      <h2>Session Expired</h2>
-      <p>Your session has expired or is invalid. Please start a new donation to view analytics.</p>
-      <button onClick={() => navigate("/donate")} className="nav-button primary-action">
-        Start New Donation
+    <div className="analytics-expired">
+      <h1>Oops. The Numbers Went to Sleep 😴</h1>
+      <p>
+        This analytics session has expired.
+        <br />
+        Looks like the experiment needs a fresh ₹4 to wake up the graphs again.
+      </p>
+
+      <button className="btn-primary" onClick={handleStartNewDonation}>
+        Wake It Up with ₹4
       </button>
     </div>
   );

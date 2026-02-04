@@ -1,4 +1,11 @@
 package com.spring.fourrs.payment.dto;
 
-public class PaymentVerifyRequest {
-}
+import java.util.UUID;
+
+public record PaymentVerifyRequest(
+        UUID sessionId,
+        String orderId,
+        String paymentId,
+        String signature
+) {}
+

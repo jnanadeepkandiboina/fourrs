@@ -369,3 +369,139 @@ img, svg {
   max-width: 100%;
   height: auto;
 }
+
+/* Popup specific styles */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7); /* Darker overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.popup-overlay.show {
+  opacity: 1;
+}
+
+.popup-content {
+  background: linear-gradient(145deg, #ffffff, #f0f2f5); /* Subtle gradient */
+  padding: 2.5rem;
+  border-radius: 1rem; /* Larger radius */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 500px; /* Larger width */
+  width: 95%;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease-out;
+}
+
+.popup-overlay.show .popup-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.popup-content h2 {
+  font-size: 2rem; /* Larger title */
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.popup-content p {
+  font-size: 1.125rem;
+  color: #4b5563;
+  margin-bottom: 2rem; /* More space */
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem; /* More gap */
+}
+
+.popup-donate-btn {
+  background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.popup-donate-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 4rem 0;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1rem;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 1rem 0;
+}
+
+.faq-question h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.faq-icon {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #3b82f6;
+  transition: transform 0.3s ease;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 200px; /* Adjust as needed */
+}
+
+.faq-answer p {
+  padding: 0 0 1rem 0;
+  color: #4b5563;
+}
+
+.faq-footer {
+  text-align: center;
+  margin-top: 3rem;
+  font-style: italic;
+  color: #6b7280;
+}

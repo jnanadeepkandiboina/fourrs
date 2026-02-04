@@ -1,4 +1,4 @@
-package com.spring.fourrs.common.config;
+package com.spring.fourrs.payment.config;
 
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;

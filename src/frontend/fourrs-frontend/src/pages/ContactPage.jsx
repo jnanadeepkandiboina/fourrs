@@ -42,8 +42,8 @@ const ContactPage = () => {
     <div className="contact-container">
       <div className="contact-form-wrapper">
         <h2>Contact Us</h2>
-        <p>Have a question or feedback? Fill out the form below to get in touch.</p>
-        <form onSubmit={handleSubmit}>
+        <p>Have a question or feedback or need service? Fill out the form below to get in touch.</p>
+        <form className="form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="name">Name</label>
             <input

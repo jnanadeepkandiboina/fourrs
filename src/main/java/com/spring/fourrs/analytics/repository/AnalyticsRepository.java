@@ -65,20 +65,6 @@ public interface AnalyticsRepository extends Repository<Donation, UUID> {
             @Param("end") LocalDateTime end
     );
 
-    @Query(value = """
-        SELECT
-            CAST(date_trunc('hour', d.created_at) AS VARCHAR) AS label,
-            COUNT(d.id) AS count
-        FROM donations d
-        WHERE d.created_at >= :start
-          AND d.created_at < :end
-        GROUP BY date_trunc('hour', d.created_at)
-        ORDER BY date_trunc('hour', d.created_at)
-    """, nativeQuery = true)
-    List<TimelineCountProjection> hourlyTimeline(
-            @Param("start") LocalDateTime start,
-            @Param("end") LocalDateTime end
-    );
 
     @Query(value = """
     WITH series AS (
@@ -132,48 +118,6 @@ public interface AnalyticsRepository extends Repository<Donation, UUID> {
 
 
 
-    @Query(value = """
-    SELECT
-        CAST(date_trunc('month', d.created_at) AS VARCHAR) AS label,
-        COUNT(d.id) AS count
-    FROM donations d
-    WHERE d.created_at >= :start
-      AND d.created_at < :end
-    GROUP BY date_trunc('month', d.created_at)
-    ORDER BY date_trunc('month', d.created_at)
-""", nativeQuery = true)
-    List<TimelineCountProjection> monthlyTimeline(
-            @Param("start") LocalDateTime start,
-            @Param("end") LocalDateTime end
-    );
-
-//    @Query(value = """
-//        WITH params AS (
-//            SELECT
-//                CAST(:start AS TIMESTAMPTZ) AS start_date,
-//                CAST(:end AS TIMESTAMPTZ) AS end_date
-//        ),
-//        intervals AS (
-//            SELECT
-//                p.start_date + (n * ((p.end_date - p.start_date) / 12)) AS bucket_start,
-//                p.start_date + ((n + 1) * ((p.end_date - p.start_date) / 12)) AS bucket_end
-//            FROM generate_series(0, 11) AS n, params p
-//        )
-//        SELECT
-//            CAST(i.bucket_start AS VARCHAR) AS label,
-//            (
-//                SELECT COUNT(d.id)
-//                FROM donations d
-//                WHERE d.created_at >= i.bucket_start AND d.created_at < i.bucket_end
-//            ) AS count
-//        FROM intervals i
-//        ORDER BY i.bucket_start
-//    """, nativeQuery = true)
-//    List<TimelineCountProjection> getTimelineWith12Intervals(
-//            @Param("start") LocalDateTime start,
-//            @Param("end") LocalDateTime end
-//    );
-
     // --- Donor Tables ---
 
     /**
@@ -198,6 +142,7 @@ public interface AnalyticsRepository extends Repository<Donation, UUID> {
      */
     @Query(value = """
         SELECT
+            d.id AS id,
             ds.name AS name,
             ds.email AS email,
             1 AS donationCount,
@@ -224,39 +169,46 @@ public interface AnalyticsRepository extends Repository<Donation, UUID> {
 
     /**
      * Paginated donor list (Aggregated by Email).
+     * Each row = one unique donor (email).
      */
-    @Query(value = """
-        WITH RankedDonations AS (
-            SELECT
-                ds.name,
-                ds.email,
-                d.created_at,
-                ROW_NUMBER() OVER(PARTITION BY ds.email ORDER BY d.created_at DESC) as rn
-            FROM donations d
-            JOIN donation_sessions ds ON ds.id = d.session_id
-            WHERE d.created_at >= CAST(:start AS TIMESTAMP) AND d.created_at < CAST(:end AS TIMESTAMP)
-            AND (:search IS NULL OR LOWER(ds.name) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%')) OR LOWER(ds.email) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%')))
-        )
+    @Query(
+            value = """
         SELECT
-            (SELECT name FROM RankedDonations WHERE email = rd.email AND rn = 1) AS name,
-            rd.email,
-            COUNT(rd.email) AS donationCount,
-            MAX(rd.created_at) AS lastDonationAt
-        FROM RankedDonations rd
-        GROUP BY rd.email
+            ds.name AS name,
+            ds.email AS email,
+            COUNT(d.id) AS donationCount,
+            MAX(d.created_at) AS lastDonationAt
+        FROM donations d
+        JOIN donation_sessions ds ON ds.id = d.session_id
+        WHERE d.created_at >= CAST(:start AS TIMESTAMP)
+          AND d.created_at < CAST(:end AS TIMESTAMP)
+          AND (
+              :search IS NULL
+              OR LOWER(ds.name) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%'))
+              OR LOWER(ds.email) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%'))
+          )
+        GROUP BY ds.name, ds.email
+        ORDER BY donationCount DESC, lastDonationAt DESC
     """,
-    countQuery = """
+            countQuery = """
         SELECT COUNT(DISTINCT ds.email)
         FROM donations d
         JOIN donation_sessions ds ON ds.id = d.session_id
-        WHERE d.created_at >= CAST(:start AS TIMESTAMP) AND d.created_at < CAST(:end AS TIMESTAMP)
-        AND (:search IS NULL OR LOWER(ds.name) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%')) OR LOWER(ds.email) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%')))
+        WHERE d.created_at >= CAST(:start AS TIMESTAMP)
+          AND d.created_at < CAST(:end AS TIMESTAMP)
+          AND (
+              :search IS NULL
+              OR LOWER(ds.name) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%'))
+              OR LOWER(ds.email) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%'))
+          )
     """,
-    nativeQuery = true)
+            nativeQuery = true
+    )
     Page<DonorAggregationProjection> findAllDonorsAggregated(
             @Param("start") LocalDateTime start,
             @Param("end") LocalDateTime end,
             @Param("search") String search,
             Pageable pageable
     );
+
 }

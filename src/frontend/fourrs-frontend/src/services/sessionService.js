@@ -1,10 +1,11 @@
 import http from './apiService';
 
-const createSession = async (name, email, causes) => {
+const createSession = async (name, email, causes, isAnonymous) => {
   const response = await http.post('/session/create', {
     name,
     email,
     causes,
+    isAnonymous,
   });
   return response.data;
 };
