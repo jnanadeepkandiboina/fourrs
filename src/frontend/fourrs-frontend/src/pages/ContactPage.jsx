@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import emailjs from 'emailjs-com';
-import './ContactPage.css';
+import '../styles/ContactPage.css';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -16,27 +15,36 @@ const ContactPage = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('Sending...');
 
-    // !!! IMPORTANT !!!
-    // Replace these with your actual EmailJS Service ID, Template ID, and User ID
-    const serviceID = 'YOUR_SERVICE_ID';
-    const templateID = 'YOUR_TEMPLATE_ID';
-    const userID = 'YOUR_USER_ID';
-
-    emailjs.send(serviceID, templateID, formData, userID)
-      .then((response) => {
-        console.log('SUCCESS!', response.status, response.text);
-        setFormStatus('Message sent successfully!');
-        setFormData({ name: '', email: '', phone: '', message: '' });
-      })
-      .catch((err) => {
-        console.error('FAILED...', err);
-        setFormStatus('Failed to send message. Please try again later.');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setFormStatus('Message sent successfully!');
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        message: '',
+      });
+    } catch (error) {
+      console.error(error);
+      setFormStatus('Failed to send message. Please try again later.');
+    }
   };
+
 
   return (
     <div className="contact-container">
@@ -87,15 +95,15 @@ const ContactPage = () => {
               required
             ></textarea>
           </div>
-          <button type="submit" className="btn-submit">Send Message</button>
+          <button
+            type="submit"
+            className="btn-submit"
+            disabled={formStatus === 'Sending...'}
+          >
+            {formStatus === 'Sending...' ? 'Sending...' : 'Send Message'}
+          </button>
           {formStatus && <p className="form-status">{formStatus}</p>}
         </form>
-         <div className="form-footnote">
-            <p>
-                Note: To get your own EmailJS credentials, sign up at <a href="https://www.emailjs.com/" target="_blank" rel="noopener noreferrer">emailjs.com</a>,
-                create a service (e.g., Gmail), and a new email template.
-            </p>
-        </div>
       </div>
     </div>
   );

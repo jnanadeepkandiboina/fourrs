@@ -1,0 +1,77 @@
+.admin-container {
+  padding: 24px;
+}
+
+h2 {
+  margin-bottom: 16px;
+}
+
+.messages-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.messages-table th,
+.messages-table td {
+  padding: 12px;
+  border: 1px solid #e5e5e5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.messages-table th {
+  background: #f7f7f7;
+}
+
+.message-cell {
+  max-width: 300px;
+  white-space: pre-wrap;
+}
+
+.unread {
+  background-color: #fff8e1;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.status-badge.unread {
+  background: #ffecb3;
+  color: #8d6e00;
+}
+
+.status-badge.read {
+  background: #e0f2f1;
+  color: #00695c;
+}
+
+.btn-read {
+  padding: 6px 10px;
+  border: none;
+  background: #1976d2;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-read:hover {
+  background: #125aa3;
+}
+
+.status {
+  padding: 20px;
+}
+
+.status.error {
+  color: red;
+}
+
+.empty {
+  text-align: center;
+  padding: 20px;
+}

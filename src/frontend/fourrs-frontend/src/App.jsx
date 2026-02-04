@@ -8,6 +8,7 @@ import ContactPage from './pages/ContactPage';
 import AboutPage from './pages/AboutPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import AdminMessages from './pages/AdminMessages';
 import GlobalLayout from './layout/GlobalLayout';
 import './App.css';
 
@@ -25,6 +26,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/_internal/admin/vikramaditya/messages" element={<AdminMessages />} />
         </Route>
       </Routes>
     </Router>

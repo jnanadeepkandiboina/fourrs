@@ -2,7 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer'; // Import the new Footer
-import './Layout.css';
+import '../styles/Layout.css';
 
 const GlobalLayout = () => {
   return (

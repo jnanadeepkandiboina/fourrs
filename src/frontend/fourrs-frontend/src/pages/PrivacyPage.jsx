@@ -1,5 +1,5 @@
 import React from 'react';
-import './PrivacyPage.css';
+import '../styles/PrivacyPage.css';
 
 const PrivacyPage = () => {
   return (

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { analyticsService } from '../services/analyticsService';
 import { sessionService } from '../services/sessionService';
-import './DonorList.css';
+import '../styles/DonorList.css';
 
 function maskEmail(email) {
   if (!email || !email.includes("@")) return "****";

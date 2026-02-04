@@ -38,7 +38,7 @@ const Header = () => {
 
         <div className="user-section">
           <Link to="/donate" className="nav-button small">
-            Get Started
+            Remit  ₹4
           </Link>
         </div>
       </div>
