@@ -6,6 +6,6 @@ public record PaymentVerifyRequest(
         UUID sessionId,
         String orderId,
         String paymentId,
-        String signature
+        String signature,
+        double amount
 ) {}
-

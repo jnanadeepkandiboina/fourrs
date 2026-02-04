@@ -30,4 +30,5 @@ public class Donation {
         this.sessionId = sessionId;
         this.createdAt = LocalDateTime.now();
     }
+
 }

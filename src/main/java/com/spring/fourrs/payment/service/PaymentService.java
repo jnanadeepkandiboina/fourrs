@@ -1,5 +1,6 @@
 package com.spring.fourrs.payment.service;
 
+import com.spring.fourrs.common.service.EmailService;
 import com.spring.fourrs.donation.entity.Donation;
 import com.spring.fourrs.donation.entity.DonationSession;
 import com.spring.fourrs.donation.entity.PaymentStatus;
@@ -11,6 +12,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+
 @Service
 public class PaymentService {
 
@@ -19,13 +22,16 @@ public class PaymentService {
 
     private final DonationSessionRepository sessionRepository;
     private final DonationRepository donationRepository;
+    private final EmailService emailService;
 
     public PaymentService(
             DonationSessionRepository sessionRepository,
-            DonationRepository donationRepository
+            DonationRepository donationRepository,
+            EmailService emailService
     ) {
         this.sessionRepository = sessionRepository;
         this.donationRepository = donationRepository;
+        this.emailService = emailService;
     }
 
     @Transactional
@@ -55,6 +61,15 @@ public class PaymentService {
 
         // 5️⃣ Create donation entry
         donationRepository.save(new Donation(session.getId()));
+
+        // 6️⃣ Send receipt email (after successful DB save)
+        EmailService.ReceiptData receiptData = new EmailService.ReceiptData(
+                session.getEmail(),
+                session.getName(),
+                req.amount(), // Use amount from the request
+                req.paymentId(),
+                LocalDateTime.now()
+        );
+        emailService.sendReceiptEmail(receiptData);
     }
 }
-
