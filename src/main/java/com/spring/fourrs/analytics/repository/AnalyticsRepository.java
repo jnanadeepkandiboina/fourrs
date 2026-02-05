@@ -188,7 +188,6 @@ public interface AnalyticsRepository extends Repository<Donation, UUID> {
               OR LOWER(ds.email) LIKE LOWER(CONCAT('%', CAST(:search AS TEXT), '%'))
           )
         GROUP BY ds.name, ds.email
-        ORDER BY donationCount DESC, lastDonationAt DESC
     """,
             countQuery = """
         SELECT COUNT(DISTINCT ds.email)

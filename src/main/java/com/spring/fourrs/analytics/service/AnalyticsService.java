@@ -28,25 +28,16 @@ public class AnalyticsService {
     public SummaryStatsDto getSummaryStats() {
         LocalDateTime now = LocalDateTime.now();
         
-        // Aligning summary stats with chart ranges where possible
-        // Today: Last 24 hours (matches "Last 24 Hours" label)
         long today = analyticsRepository.countDonationsBetween(now.minusHours(24), now);
-        
-        // Week: Last 7 days (matches "This Week" chart which shows 7 bars)
         long week = analyticsRepository.countDonationsBetween(now.minusDays(6).toLocalDate().atStartOfDay(), now);
-        
-        // Month: Last 30 days (matches "This Month" chart which shows 15 bars of 2 days each = 30 days)
         long month = analyticsRepository.countDonationsBetween(now.minusDays(30), now);
-        
-        // Year: Last 365 days (matches "This Year" chart which shows 12 bars of 1 month each)
         long year = analyticsRepository.countDonationsBetween(now.minusDays(365), now);
-        
-        long totalDonations = analyticsRepository.countDonationsBetween(now.minusYears(100),now);
+        long totalDonations = analyticsRepository.countTotalDonations();
+
         return new SummaryStatsDto(today, week, month, year, totalDonations);
     }
 
     public List<TimelinePointDto> getTimeline(AnalyticsRange range) {
-
         LocalDateTime[] window = resolveRange(range);
         LocalDateTime start = window[0];
         LocalDateTime end = window[1];
@@ -54,19 +45,15 @@ public class AnalyticsService {
         List<TimelineCountProjection> raw;
 
         switch (range) {
-
             case TODAY:
                 raw = analyticsRepository.getTimeline(start, end);
                 break;
-
             case WEEK:
                 raw = analyticsRepository.weeklyTimeline(start, end);
                 break;
-
             case MONTH:
                 raw = analyticsRepository.monthly15Timeline(start, end);
                 break;
-
             case YEAR:
             default:
                 raw = analyticsRepository.getTimeline(start, end);
@@ -74,14 +61,9 @@ public class AnalyticsService {
         }
 
         return raw.stream()
-                .map(p -> new TimelinePointDto(
-                        p.getLabel(),
-                        p.getCount()
-                ))
+                .map(p -> new TimelinePointDto(p.getLabel(), p.getCount()))
                 .toList();
     }
-
-
 
     public List<DonorTableDto> getDonorTable() {
         return analyticsRepository.getTopDonors()
@@ -93,10 +75,8 @@ public class AnalyticsService {
     public Page<DonorTableDto> getDonorList(int page, int size, LocalDateTime start, LocalDateTime end, String groupBy, String search, String sort) {
         LocalDateTime now = LocalDateTime.now();
 
-        LocalDateTime effectiveStart =
-                (start != null) ? start : now.minusDays(365);
-
-        LocalDateTime effectiveEnd = now;
+        LocalDateTime effectiveStart = (start != null) ? start : now.minusDays(365);
+        LocalDateTime effectiveEnd = (end != null) ? end : now;
 
         Sort sortObj = parseSort(sort, groupBy);
         Pageable pageable = PageRequest.of(page, size, sortObj);
@@ -152,23 +132,10 @@ public class AnalyticsService {
         LocalDateTime now = LocalDateTime.now();
 
         return switch (range) {
-            case TODAY -> new LocalDateTime[]{
-                    now.minusHours(24),
-                    now
-            };
-            case WEEK -> new LocalDateTime[]{
-                    now.minusDays(6).toLocalDate().atStartOfDay(),
-                    now
-            };
-            case MONTH -> new LocalDateTime[]{
-                    now.minusDays(30),
-                    now
-            };
-            case YEAR -> new LocalDateTime[]{
-                    now.minusDays(365),
-                    now
-            };
+            case TODAY -> new LocalDateTime[]{ now.minusHours(24), now };
+            case WEEK -> new LocalDateTime[]{ now.minusDays(6).toLocalDate().atStartOfDay(), now };
+            case MONTH -> new LocalDateTime[]{ now.minusDays(30), now };
+            case YEAR -> new LocalDateTime[]{ now.minusDays(365), now };
         };
     }
-
 }

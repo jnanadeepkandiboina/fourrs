@@ -20,8 +20,8 @@ const DonorListPage = () => {
   const [totalElements, setTotalElements] = useState(0);
 
   // Filters
-  const [groupBy, setGroupBy] = useState('date'); // 'date' or 'email'
-  const [sort, setSort] = useState('date_desc');
+  const [groupBy, setGroupBy] = useState('email'); // 'date' or 'email'
+  const [sort, setSort] = useState('amount_desc');
   const [search, setSearch] = useState('');
 
   // Debounced search
@@ -127,10 +127,19 @@ const DonorListPage = () => {
             <label>Group By</label>
             <select
               value={groupBy}
-              onChange={(e) => { setGroupBy(e.target.value); setPage(0); }}
+              onChange={(e) => {
+                const newGroupBy = e.target.value;
+                setGroupBy(newGroupBy);
+                if (newGroupBy === 'email') {
+                  setSort('amount_desc');
+                } else {
+                  setSort('date_desc');
+                }
+                setPage(0);
+              }}
             >
-              <option value="date">Date (Transactions)</option>
               <option value="email">Email (Donors)</option>
+              <option value="date">Date (Donations)</option>
             </select>
           </div>
 
@@ -140,12 +149,15 @@ const DonorListPage = () => {
               value={sort}
               onChange={(e) => { setSort(e.target.value); setPage(0); }}
             >
-              <option value="date_desc">Newest First</option>
-              <option value="date_asc">Oldest First</option>
-              {groupBy === 'email' && (
+              {groupBy === 'email' ? (
                 <>
-                  <option value="amount_desc">Highest Donation Count</option>
-                  <option value="amount_asc">Lowest Donation Count</option>
+                  <option value="amount_desc">Highest</option>
+                  <option value="amount_asc">Lowest</option>
+                </>
+              ) : (
+                <>
+                  <option value="date_desc">Newest</option>
+                  <option value="date_asc">Oldest</option>
                 </>
               )}
             </select>

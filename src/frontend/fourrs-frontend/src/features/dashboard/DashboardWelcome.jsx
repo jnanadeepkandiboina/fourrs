@@ -53,8 +53,8 @@ const FirstVisitPopup = ({ show, onClose, onDonate }) => {
   return (
     <div className={`popup-overlay ${show ? 'show' : ''}`} onClick={onClose}>
       <div className="popup-content" onClick={(e) => e.stopPropagation()}>
-        <h2>Quick Question</h2>
-        <p>Would you send ₹4 to a stranger just to see how many others did?</p>
+        <h2>Honest Question 🤔</h2>
+        <p>Do you want to know how many strangers send ₹4</p>
         <div className="popup-buttons">
           <button
             className="popup-donate-btn"
@@ -63,14 +63,14 @@ const FirstVisitPopup = ({ show, onClose, onDonate }) => {
               onClose();
             }}
           >
-            Yes, I'm curious
+            Yeah.. I want to know
           </button>
           <button
             className="btn-outline"
             style={{ color: '#4b5563', borderColor: '#4b5563' }}
             onClick={onClose}
           >
-            Nope, I respect my ₹4
+            Nope, my ₹4 stays with me
           </button>
         </div>
       </div>

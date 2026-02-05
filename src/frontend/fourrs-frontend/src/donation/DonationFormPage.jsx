@@ -12,6 +12,7 @@ const DonationFormPage = () => {
   const [ownerAcknowledged, setOwnerAcknowledged] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false); // New state for verification
   const navigate = useNavigate();
 
   const openRazorpayCheckout = async (sessionId) => {
@@ -35,7 +36,8 @@ const DonationFormPage = () => {
         order_id: orderId,
 
         handler: async function (response) {
-          // STEP 7 will verify this
+          setIsVerifying(true); // show overlay
+
           try {
             await paymentService.verifyPayment({
               sessionId,
@@ -44,10 +46,12 @@ const DonationFormPage = () => {
               signature: response.razorpay_signature
             });
 
-            navigate('/analytics');
+            navigate('/analytics'); // overlay disappears naturally
+
           } catch (err) {
             console.error("Payment verification failed", err);
             setError("Payment verification failed. Please contact support.");
+            setIsVerifying(false); // hide overlay only on error
           }
         },
 
@@ -96,19 +100,28 @@ const DonationFormPage = () => {
       sessionStorage.setItem('sessionId', sessionId);
 
       // 2️⃣ Open Razorpay checkout
+      setLoading(false);
       await openRazorpayCheckout(sessionId);
 
     } catch (err) {
       console.error("Donation flow failed:", err);
       setError(err.message || 'Something went wrong. Please try again.');
-    } finally {
-      setLoading(false); // ✅ stop spinner after modal opens
+      setLoading(false);
     }
   };
 
 
+
   return (
     <div className="form-container">
+      {isVerifying && (
+        <div className="overlay">
+          <div className="overlay-content">
+            <div className="loader"></div>
+            <p className="overlay-text">Verifying your payment…</p>
+          </div>
+        </div>
+      )}
       <form onSubmit={handleSubmit} className="donation-form">
         <h2>Before You Send ₹4</h2>
         <p>

@@ -1,15 +1,31 @@
-const API_BASE = '/api/admin';
+import apiService from './apiService';
 
 export const fetchMessages = async () => {
-  const res = await fetch(`${API_BASE}/messages`);
-  if (!res.ok) throw new Error('Failed to fetch messages');
-  return res.json();
+  try {
+    const response = await apiService.get('/api/contact');
+    return response.data;
+  } catch (error) {
+    console.error('Failed to fetch messages:', error);
+    throw error;
+  }
 };
 
 export const markMessageAsRead = async (id) => {
-  const res = await fetch(`${API_BASE}/messages/${id}/read`, {
-    method: 'PATCH',
-  });
-  if (!res.ok) throw new Error('Failed to update message');
-  return res.json();
+  try {
+    const response = await apiService.put(`/api/contact/${id}/read`);
+    return response.data;
+  } catch (error) {
+    console.error(`Failed to mark message ${id} as read:`, error);
+    throw error;
+  }
+};
+
+export const markMessageAsUnread = async (id) => {
+  try {
+    const response = await apiService.put(`/api/contact/${id}/unread`);
+    return response.data;
+  } catch (error) {
+    console.error(`Failed to mark message ${id} as unread:`, error);
+    throw error;
+  }
 };

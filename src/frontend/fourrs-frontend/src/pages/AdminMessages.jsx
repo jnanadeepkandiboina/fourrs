@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchMessages, markMessageAsRead } from '../services/adminApi';
+import { fetchMessages, markMessageAsRead, markMessageAsUnread } from '../services/adminApi';
 import '../styles/AdminMessages.css';
 
 const AdminMessages = () => {
@@ -29,6 +29,19 @@ const AdminMessages = () => {
       setMessages((prev) =>
         prev.map((msg) =>
           msg.id === id ? { ...msg, status: 'read' } : msg
+        )
+      );
+    } catch (err) {
+      alert('Failed to update message');
+    }
+  };
+
+  const handleMarkUnread = async (id) => {
+    try {
+      await markMessageAsUnread(id);
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === id ? { ...msg, status: 'unread' } : msg
         )
       );
     } catch (err) {
@@ -77,15 +90,22 @@ const AdminMessages = () => {
                   </span>
                 </td>
                 <td>
-                  {new Date(msg.created_at).toLocaleDateString()}
+                  {new Date(msg.createdAt).toLocaleString()}
                 </td>
                 <td>
-                  {msg.status === 'unread' && (
+                  {msg.status === 'unread' ? (
                     <button
                       className="btn-read"
                       onClick={() => handleMarkRead(msg.id)}
                     >
                       Mark Read
+                    </button>
+                  ) : (
+                    <button
+                      className="btn-unread"
+                      onClick={() => handleMarkUnread(msg.id)}
+                    >
+                      Mark Unread
                     </button>
                   )}
                 </td>

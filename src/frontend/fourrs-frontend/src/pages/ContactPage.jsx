@@ -20,7 +20,7 @@ const ContactPage = () => {
     setFormStatus('Sending...');
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('http://localhost:8080/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -32,7 +32,7 @@ const ContactPage = () => {
         throw new Error('Failed to send message');
       }
 
-      setFormStatus('Message sent successfully!');
+      setFormStatus("Thanks for reaching out. We'll get back to you soon.");
       setFormData({
         name: '',
         email: '',
@@ -41,7 +41,7 @@ const ContactPage = () => {
       });
     } catch (error) {
       console.error(error);
-      setFormStatus('Failed to send message. Please try again later.');
+      setFormStatus('Something went wrong. Please try again later.');
     }
   };
 
